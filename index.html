@@ -176,7 +176,76 @@ search.addEventListener("input", function(){
     card.style.display = card.innerText.toLowerCase().includes(value) ? "" : "none";
   });
 });
+
+<script>
+const search = document.getElementById("search");
+const news = document.getElementById("news");
+
+function afficherArticles(articles) {
+  news.innerHTML = "";
+
+  if (!articles.length) {
+    news.innerHTML = "<p>Aucun article publié pour le moment.</p>";
+    return;
+  }
+
+  articles.forEach(article => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const image = article.cover
+      ? `<img src="${article.cover}" alt="" style="width:100%;height:150px;object-fit:cover">`
+      : `<div class="card-top">ZENITH</div>`;
+
+    const titre = document.createElement("h3");
+    titre.textContent = article.title || "Sans titre";
+
+    const categorie = document.createElement("div");
+    categorie.className = "tag";
+    categorie.textContent = article.category || "Actualité";
+
+    const date = document.createElement("p");
+    date.textContent = (article.date || "") + " | " + (article.author || "La rédaction");
+
+    const lien = document.createElement("a");
+    lien.className = "read";
+    lien.href = "article.html?id=" + encodeURIComponent(article.id || article.slug || article.title || "");
+    lien.textContent = "Lire l'article →";
+
+    const contenu = document.createElement("div");
+    contenu.className = "card-content";
+    contenu.append(categorie, titre, date, lien);
+
+    card.innerHTML = image;
+    card.appendChild(contenu);
+    news.appendChild(card);
+  });
+}
+
+async function chargerArticles() {
+  try {
+    const reponse = await fetch("articles.json");
+    if (!reponse.ok) throw new Error("Fichier introuvable");
+    const articles = await reponse.json();
+    afficherArticles(Array.isArray(articles) ? articles : []);
+  } catch (erreur) {
+    console.error(erreur);
+    news.innerHTML = "<p>Impossible de charger les actualités.</p>";
+  }
+}
+
+chargerArticles();
+
+if (search) {
+  search.addEventListener("input", function () {
+    const recherche = this.value.toLowerCase();
+    document.querySelectorAll("#news .card").forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(recherche) ? "" : "none";
+    });
+  });
+}
 </script>
+  
 
 </body>
 </html>
