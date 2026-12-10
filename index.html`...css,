@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ZENITH TV, votre média d'information au cœur de l'actualité en RDC et dans le monde.">
+<title>ZENITH MÉDIA | L'information en toute crédibilité</title>
+
+
+.}<style>.top-bar {
+  background: #06152e;
+  color: #d4af37;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: bold;
+}
+
+.top-bar span:first-child {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.top-bar span:last-child {
+  font-size: 12px;
+  color: white;
+}
+:root {
+  --bleu: #07172f;
+  --bleu2: #102b50;
+  --or: #d9b451;
+  --noir: #080b12;
+  --blanc: #ffffff;
+  --fond: #f3f5f8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--fond);
+  color: #172033;
+  line-height: 1.7;
+}
+
+header {
+  background: var(--bleu);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  border-bottom: 5px solid var(--or);
+}
+
+.logo {
+  color: var(--or);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+header p {
+  font-size: 15px;
+}
+
+header small {
+  display: block;
+  margin-top: 8px;
+  color: #c9d2e0;
+}
+
+nav {
+  background: var(--noir);
+  padding: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 9px 12px;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+.menu a:hover {
+  background: var(--or);
+  color: var(--bleu);
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--or);
+  border: none;
+  padding: 10px 15px;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #07172f, #173a67);
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  color: var(--or);
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--or);
+  color: var(--bleu);
+  text-decoration: none;
+  padding: 12px 24px;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+section {
+  padding: 55px 5%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section-title {
+  border-left: 6px solid var(--or);
+  padding-left: 14px;
+  margin-bottom: 28px;
+  color: var(--bleu);
+  font-size: 25px;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+  border-bottom: 3px solid var(--or);
+}
+
+.card h3 {
+  color: var(--bleu);
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.category {
+  color: #a17b24;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card p {
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.read-more {
+  color: #173a67;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.sports {
+  background: var(--bleu);
+  color: white;
+  max-width: none;
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.sports .section-title {
+  color: var(--or);
+}
+
+.sports .card {
+  color: #172033;
+}
+
+.emissions {
+  background: #e9edf3;
+  max-width: none;
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+.contact {
+  background: var(--bleu2);
+  color: white;
+  max-width: none;
+  text-align: center;
+}
+
+.contact h2 {
+  color: var(--or);
+  margin-bottom: 20px;
+}
+
+.contact a {
+  color: var(--or);
+  text-decoration: none;
+}
+
+footer {
+  background: var(--noir);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 4px solid var(--or);
+}
+
+footer strong {
+  color: var(--or);
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+footer p {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media(max-width:650px) {
+  .logo {
+    font-size: 29px;
+  }
+
+  .hero {
+    padding: 65px 15px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin: auto;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    padding-top: 12px;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .menu a {
+    width: 100%;
+    text-align: center;
+  }
+
+  section {
+    padding: 40px 18px;
+  }
+}
+.menu-mobile {
+
+.menu-mobile {
+  display: none;
+  background: #06152e;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 10px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+}@media (max-width: 768px) {
+  .menu-mobile {
+    display: block;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  nav ul.menu-ouvert {
+    display: flex;
+  }
+}.search-box {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 10px;
+  background: #f1f1f1;
+  border-radius: 8px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  min-width: 0;
+}
+
+.search-box button {
+  background: #06152e;
+  color: #d4af37;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+@media (max-width: 480px) {
+  .search-box {
+    flex-direction: column;
+  }
+.read-more {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 15px;
+  background: #06152e;
+  color: #d4af37;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.read-more:hover {
+  background: #d4af37;
+  color: #06152e;
+}}.article-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  #contact {
+  padding: 30px 15px;
+  background: #f4f6fa;
+}
+
+#contact .card {
+  background: #06152e;
+  color: white;
+  padding: 25px;
+  border-radius: 10px;
+  border-left: 5px solid #d4af37;
+}
+
+#contact a {
+  color: #d4af37;
+  text-decoration: none;
+  font-weight: bold;
+}.social-links {
+  margin-top: 20px;
+  padding: 20px;
+  background: #07172f;
+  color: white;
+  border-radius: 10px;
+  border-top: 3px solid #d4af37;
+}
+
+.social-links h3 {
+  color: #d4af37;
+  font-size: 17px;
+}
+
+.social-links p {
+  margin: 12px 0;
+}
+
+.social-links a {
+  color: #d4af37;
+  text-decoration: none;
+  font-weight: bold;
+.footer {
+  background: #06152e;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 30px;
+  border-top: 4px solid #d4af37;
+}
+
+.footer h2 {
+  color: #d4af37;
+  letter-spacing: 2px;
+}
+
+.footer p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.footer hr {
+  border: 0;
+  border-top: 1px solid #d4af37;
+  margin: 20px 0;
+}}
+}</style>
+</head>
+
+<body>
+
+<header><div class="top-bar">
+  <span>ZENITH MÉDIA</span>
+  <span>L'information en toute crédibilité</span>
+</div>
+  <div class="logo">ZENITH Média</div>
+  <p>L'information en toute crédibilité</p>
+  <small>KANANGA | KASAÏ CENTRAL | RDC | MONDE</small>
+</header>
+
+<nav>
+  <button class="menu-toggle" onclick="toggleMenu()">☰ MENU</button>
+  <div class="menu" id="menu">
+    <a href="#accueil">Accueil</a>
+    <a href="#actualites">Actualités</a>
+    <a href="#politique">Politique</a>
+<a href="#provinces">Provinces</a>
+<a href="#international">International</a>
+
+<a href="#international">International</a>
+
+    <a href="#sports">Sports</a>
+    <a href="#contact">Contact</a>
+    <a href="#emissions">Émissions</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+<button class="menu-mobile" onclick="document.querySelector('nav ul').classList.toggle('menu-ouvert')">
+  ☰ MENU
+</button>s
+<div style="background:#102b50;color:white;padding:18px;text-align:center;border-bottom:3px solid #d9b451;">
+  <h2 style="color:#d9b451;">NOTRE COUVERTURE</h2>
+  <p>Les 26 provinces de la République démocratique du Congo</p>
+  <p>Afrique • International • Actualité mondiale</p>
+  <p>Un média en ligne au service de la population.</p>
+</div>
+
+<div class="hero" id="accueil">
+
+<img src="zenith-media.png"
+     alt="ZENITH MÉDIA"
+     
+     
+     alt="ZENITH MÉDIA"
+     style="width:100%;max-width:1000px;height:auto;display:block;margin:0 auto 25px;border-radius:10px;">
+     
+
+  <h1>BIENVENUE SUR ZENITH Média</h1>
+  <p>Votre média d'information au cœur de l'actualité.</p>
+  <p>Kananga | Kasaï Central | République démocratique du Congo | Monde</p>
+  <a href="#actualites" class="btn">Découvrir nos actualités</a>
+</div>
+
+<section id="actualites"><div class="search-box">
+  <input type="text" id="recherche" placeholder="Rechercher une actualité...">
+  <button onclick="rechercherArticle()">RECHERCHER</button>
+<button onclick="effacerRecherche()">EFFACER</button><div class="card" style="margin-bottom:25px;background:#07172f;color:white;">
+  <h2 class="section-title">À LA UNE</h2>
+  <p>Bienvenue dans la rédaction numérique de ZENITH MÉDIA.</p>
+  <p>Retrouvez ici les dernières informations nationales et internationales.</p>
+  <p><strong>Informer • Éduquer • Servir</strong></p>
+</div>
+
+  <h2 class="section-title">À LA UNE</h2
+<div class="grid">
+
+  <article class="card">
+      
+    <span class="category">POLITIQUE</span>
+    <h3>Titre de votre première actualité</h3>
+    <small>Publié le 10 décembre 2026</small>
+    <p>Résumé de l'information à publier par notre rédaction.</p>
+    <small>ZENITH MÉDIA | Rédaction</small>
+  </article>
+
+  <article class="card">
+      
+    <span class="category">SOCIÉTÉ</span>
+    <h3>Titre de votre deuxième actualité</h3>
+    <p>Résumé de votre deuxième information.</p>
+    <small>ZENITH MÉDIA | Rédaction</small>
+  </article>
+  <a href="#" class="read-more">LIRE LA SUITE →</a>
+
+  <article class="card">
+      
+    <span class="category">SPORTS</span>
+    <h3>Titre de votre troisième actualité</h3>
+    <p>Résumé de votre troisième information.</p>
+    <small>ZENITH MÉDIA | Rédaction sportive</small>
+  </article>
+<a href="#" class="read-more">LIRE LA SUITE →</a>
+</div>
+>
+  <div class="grid">
+    <article class="card">
+      <span class="category">Actualité | Kasaï Central</span>
+      <h3>Les actualités de notre province</h3>
+      <p>Retrouvez les informations importantes de Kananga et du Kasaï Central.</p>
+      <a href="#contact" class="read-more">En savoir plus →</a>
+    </article>
+
+    <article class="card">
+      <span class="category">Actualité | RDC</span>
+      <h3>La République démocratique du Congo</h3>
+      <p>Les nouvelles politiques, économiques et sociales de notre pays.</p>
+      <a href="#contact" class="read-more">En savoir plus →</a>
+    </article>
+
+    <article class="card">
+      <span class="category">International</span>
+      <h3>Les nouvelles du monde</h3>
+      <p>Suivez les grands événements de l'actualité internationale.</p>
+      <a href="#contact" class="read-more">En savoir plus →</a>
+    </article>
+  </div>
+</section>
+
+
+<section id="provinces">
+  <h2 class="section-title">NOS ACTUALITÉS EN PROVINCES</h2>
+  <p style="margin-bottom:20px;">
+    ZENITH Média couvre les 26 provinces de la République démocratique du Congo.
+  </p>
+
+  <div class="grid">
+
+    <article class="card"><h3>Kinshasa</h3><p>Actualités de la capitale.</p></article>
+    <article class="card"><h3>Kongo Central</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Kwango</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Kwilu</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Mai-Ndombe</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Kasaï</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Kasaï Central</h3><p>Actualités de Kananga et environs.</p></article>
+    <article class="card"><h3>Kasaï Oriental</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Lomami</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Sankuru</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Maniema</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Sud-Kivu</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Nord-Kivu</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Ituri</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Haut-Uele</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Bas-Uele</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Tshopo</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Mongala</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Nord-Ubangi</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Sud-Ubangi</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Équateur</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Tshuapa</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Haut-Katanga</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Haut-Lomami</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Lualaba</h3><p>Actualités provinciales.</p></article>
+    <article class="card"><h3>Tanganyika</h3><p>Actualités provinciales.</p></article>
+
+  </div>
+</section>
+<section id="politique">
+  <h2 class="section-title">POLITIQUE</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Actualité politique</h3>
+      <p>Les décisions, débats et événements de la vie politique nationale et provinciale.</p>
+    </article>
+    <article class="card">
+      <h3>Décryptage</h3>
+      <p>Analyses et éclairages sur les enjeux politiques de notre société.</p>
+    </article>
+  </div>
+</section>
+
+
+<section id="international">
+  <h2 class="section-title">ACTUALITÉS INTERNATIONALES</h2>
+  <p style="margin-bottom:20px;">
+    ZENITH TV vous informe sur les grands événements du monde.
+  </p>
+
+  <div class="grid">
+    <article class="card">
+      <h3>AFRIQUE</h3>
+      <p>Politique, économie, société et développement africain.</p>
+    </article>
+
+    <article class="card">
+      <h3>EUROPE</h3>
+      <p>Les grandes actualités du continent européen.</p>
+    </article>
+
+    <article class="card">
+      <h3>AMÉRIQUE</h3>
+      <p>Les informations du continent américain.</p>
+    </article>
+
+    <article class="card">
+      <h3>ASIE</h3>
+      <p>Actualités et événements du continent asiatique.</p>
+    </article>
+
+    <article class="card">
+      <h3>MOYEN-ORIENT</h3>
+      <p>Les événements politiques et internationaux.</p>
+    </article>
+
+    <article class="card">
+      <h3>MONDE</h3>
+      <p>Les informations majeures de l'actualité mondiale.</p>
+    </article>
+  </div>
+</section>
+<section class="sports" id="sports">
+  <h2 class="section-title">ESPACE SPORTS</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>SPORT PASSION</h3>
+      <p>Le sport dans toute sa diversité : football, basketball, boxe et autres disciplines.</p>
+    </article>
+    <article class="card">
+      <h3>Résultats sportifs</h3>
+      <p>Résultats, classements, analyses et actualités des compétitions.</p>
+    </article>
+  </div>
+</section>
+
+<section class="emissions" id="emissions">
+  <h2 class="section-title">NOS ÉMISSIONS</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>VIBRATION</h3>
+      <p>Le plaisir de vivre autrement.</p>
+      <p>Culture, divertissement et ambiance.</p>
+    </article>
+    <article class="card">
+      <h3>FACE À FACE</h3>
+      <p>Débats, échanges et actualité.</p>
+    </article>
+    <article class="card">
+      <h3>SPORT PASSION</h3>
+      <p>Tous les sports, analyses et débats sportifs.</p>
+    </article>
+  </div>
+</section>
+
+<section id="videos">
+  <h2 class="section-title">VIDÉOS ET REPORTAGES</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Nos reportages</h3>
+      <p>Retrouvez nos reportages et nos couvertures sur le terrain.</p>
+    </article>
+    <article class="card">
+      <h3>Nos interviews</h3>
+      <p>Des entretiens avec les acteurs de la vie publique et sociale.</p>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>CONTACTEZ ZENITH Média</h2>
+  <p>Une information, une proposition ou un partenariat ?</p>
+  <p>Notre rédaction est à votre écoute.</p>
+  <p style="margin-top:20px">
+    <a href="mailto:contact@zenithtv.cd">Nous écrire par e-mail</a>
+  </p>
+  <p style="margin-top:12px">Suivez prochainement ZENITH TV sur les réseaux sociaux.</p>
+</section>
+
+<footer>
+  <strong>ZENITH Média</strong>
+  <p>L'information en toute crédibilité</p>
+  <p>Kananga - Kasaï Central - RDC</p>
+  <p>© <span id="year"></span> ZENITH TV - Tous droits réservés.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("active");
+}
+
+document.querySelectorAll("#menu a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    document.getElementById("menu").classList.remove("active");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+<script>
+function rechercherArticle() {function effacerRecherche() {
+  document.getElementById("recherche").value = "";
+
+  const articles = document.querySelectorAll(".card");
+
+  articles.forEach(article => {
+    article.style.display = "";
+  });
+}
+  const recherche = document.getElementById("recherche").value.toLowerCase();
+  const articles = document.querySelectorAll(".card");
+  articles.forEach(article => {
+    const contenu = article.innerText.toLowerCase();
+    article.style.display = contenu.includes(recherche) ? "" : "none";
+  });
+}
+
+ 
+</section></script><section id="contact">
+  <h2 class="section-title">CONTACTEZ NOTRE RÉDACTION</h2>
+
+  <div class="card">
+    <h3>ZENITH MÉDIA</h3>
+    <p>Une information à partager ? Une question ou une préoccupation ?</p>
+
+    <p>
+      <strong>Email :</strong>
+      <a href="mailto:mbuyimanasse873@gmail.com">
+        mbuyimanasse873@gmail.com
+      </a>
+    </p>
+
+    <p>Notre rédaction est à votre écoute.</p>
+  </div>
+  <div class="social-links">
+  <h3>RETROUVEZ-NOUS SUR LES RÉSEAUX SOCIAUX</h3>
+
+  <p>Facebook : Manassé Mbuyi</p>
+  <p>TikTok : Manassé Mbuyi</p>
+
+  <p>
+    WhatsApp :
+    <a href="https://wa.me/243998688514">+243 998 688 514</a>
+  </p>
+
+  <p>
+    WhatsApp :
+    <a href="https://wa.me/243831749014">+243 831 749 014</a>
+  </p>
+
+  <p>YouTube : Zénith Média</p>
+</div>
+</section>
+<footer class="footer">
+  <h2>ZENITH MÉDIA</h2>
+  <p>L'information en toute crédibilité</p>
+  <p>Un média en ligne au service de la population.</p>
+  <p>Informer • Éduquer • Servir</p>
+  <hr>
+  <p>© 2026 ZENITH MÉDIA - Tous droits réservés.</p>
+</footer>
+</body>
+</html>
