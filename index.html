@@ -64,9 +64,20 @@ footer a{color:var(--gold);text-decoration:none}
 
 <main class="container">
   <section id="actualites">
-    <h2 class="section-title">À LA UNE</h2>
-    <input class="search" id="search" type="search" placeholder="Rechercher une actualité...">
-    <div class="grid" id="news">
+    <h2 class="section-title">
+      <section id="actualites">
+  <h2>À LA UNE</h2>
+
+  <input
+    type="text"
+    id="search"
+    placeholder="Rechercher une actualité..."
+  >
+
+  <div class="news-grid" id="news">
+    <!-- Les articles publiés apparaîtront ici automatiquement -->
+  </div>
+      </section>
       <article class="card">
         <div class="card-top">RDC</div>
         <div class="card-content">
