@@ -6,12 +6,12 @@ media:
 content:
   - name: articles
     label: Articles de ZENITH MÉDIA
-    type: collection
-    path: articles
-    filename: "{year}-{month}-{day}-{primary}.md"
+    type: file
+    path: articles.json
+    list: true
     fields:
       - name: title
-        label: Titre de l'article
+        label: Titre
         type: string
         required: true
       - name: category
@@ -24,10 +24,9 @@ content:
         label: Journaliste
         type: string
       - name: cover
-        label: Photo
+        label: Photo de l'article
         type: image
       - name: body
         label: Contenu de l'article
         type: rich-text
-        
         
