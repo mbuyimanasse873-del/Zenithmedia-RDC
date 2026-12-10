@@ -1,1 +1,33 @@
 
+
+media:
+  input: images
+  output: /images
+
+content:
+  - name: articles
+    label: Articles de ZENITH MÉDIA
+    type: file
+    path: articles.json
+    list: true
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: category
+        label: Rubrique
+        type: string
+      - name: date
+        label: Date de publication
+        type: date
+      - name: author
+        label: Journaliste
+        type: string
+      - name: cover
+        label: Photo
+        type: image
+      - name: body
+        label: Contenu
+        type: rich-text
+        
