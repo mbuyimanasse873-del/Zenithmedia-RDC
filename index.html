@@ -565,7 +565,126 @@ async function chargerArticles() {
 search.addEventListener("input", filtrerArticles);
 
 chargerArticles();
+
+<script>
+const search = document.getElementById("search");
+const news = document.getElementById("news");
+
+let articlesPublies = [];
+
+function afficherArticles(articles) {
+  news.innerHTML = "";
+
+  if (!articles.length) {
+    news.innerHTML =
+      '<div class="message">Aucun article publié pour le moment.</div>';
+    return;
+  }
+
+  articles.forEach(article => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    if (article.cover) {
+      const image = document.createElement("img");
+      image.className = "card-top";
+      image.alt = article.title || "Photo de l'article";
+
+      const chemin = String(article.cover).trim();
+
+      image.src = /^https?:\/\//i.test(chemin)
+        ? chemin
+        : new URL(chemin.replace(/^\/+/, ""), document.baseURI).href;
+
+      image.onerror = function() {
+        const placeholder = document.createElement("div");
+        placeholder.className = "image-placeholder";
+        placeholder.textContent = "ZENITH MÉDIA";
+        image.replaceWith(placeholder);
+      };
+
+      card.appendChild(image);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "image-placeholder";
+      placeholder.textContent = "ZENITH MÉDIA";
+      card.appendChild(placeholder);
+    }
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const category = document.createElement("div");
+    category.className = "tag";
+    category.textContent = article.category || "Actualité";
+
+    const title = document.createElement("h3");
+    title.textContent = article.title || "Sans titre";
+
+    const date = document.createElement("p");
+    date.textContent =
+      (article.date || "") + " | " +
+      (article.author || "La rédaction");
+
+    const body = document.createElement("p");
+    body.textContent = article.body || "";
+
+    const link = document.createElement("a");
+    link.className = "read";
+
+    const identifiant =
+      article.id || article.slug || article.title || "";
+
+    link.href = "article.html?id=" +
+      encodeURIComponent(identifiant);
+
+    link.textContent = "Lire l'article →";
+
+    content.append(category, title, date, body, link);
+
+    card.appendChild(content);
+    news.appendChild(card);
+  });
+
+  filtrerArticles();
+}
+
+function filtrerArticles() {
+  const recherche = search.value.toLowerCase().trim();
+
+  document.querySelectorAll("#news .card").forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(recherche) ? "" : "none";
+  });
+}
+
+async function chargerArticles() {
+  try {
+    const response = await fetch("articles.json");
+
+    if (!response.ok) {
+      throw new Error("Erreur de chargement des articles.");
+    }
+
+    const articles = await response.json();
+
+    articlesPublies = Array.isArray(articles) ? articles : [];
+
+    afficherArticles(articlesPublies);
+
+  } catch (error) {
+    console.error(error);
+
+    news.innerHTML =
+      '<div class="message">Impossible de charger les actualités.</div>';
+  }
+}
+
+search.addEventListener("input", filtrerArticles);
+
+chargerArticles();
 </script>
+  
 
 </body>
 </html>
