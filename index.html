@@ -16,11 +16,7 @@
   --white: #fff;
   --light: #f4f5f7;
 }
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   font-family: Arial, sans-serif;
@@ -88,11 +84,7 @@ nav {
   margin-bottom: 15px;
 }
 .hero h1 span { color: var(--gold); }
-.hero p {
-  max-width: 700px;
-  margin: auto;
-  color: #ddd;
-}
+.hero p { max-width: 700px; margin: auto; color: #ddd; }
 .btn {
   display: inline-block;
   margin-top: 24px;
@@ -170,10 +162,7 @@ nav {
   margin: 8px 0;
   font-size: 19px;
 }
-.card p {
-  font-size: 14px;
-  color: #555;
-}
+.card p { font-size: 14px; color: #555; }
 .card-views {
   margin-top: 12px;
   color: #806018 !important;
@@ -205,15 +194,40 @@ nav {
   margin-bottom: 20px;
   box-shadow: 0 3px 12px #0000000c;
 }
-.info h3 {
-  color: var(--blue);
-  margin-bottom: 8px;
+.info h3 { color: var(--blue); margin-bottom: 8px; }
+.info a { color: #9b741f; text-decoration: none; }
+.info p { margin-bottom: 7px; }
+
+/* CLASSEMENT */
+.rank-item {
+  background: white;
+  border-left: 4px solid var(--gold);
+  padding: 18px;
+  border-radius: 6px;
+  box-shadow: 0 3px 12px #0000000c;
 }
-.info a {
+.rank-number {
   color: #9b741f;
+  font-size: 13px;
+  font-weight: bold;
+}
+.rank-item h3 {
+  color: var(--blue);
+  margin: 6px 0;
+  font-size: 17px;
+}
+.rank-views {
+  font-size: 13px;
+  color: #806018;
+  font-weight: bold;
+}
+.rank-item a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #9b741f;
+  font-weight: bold;
   text-decoration: none;
 }
-.info p { margin-bottom: 7px; }
 
 /* PIED DE PAGE */
 footer {
@@ -223,14 +237,8 @@ footer {
   padding: 32px 15px;
   margin-top: 50px;
 }
-footer strong {
-  color: var(--gold);
-  font-size: 20px;
-}
-footer p {
-  font-size: 14px;
-  margin-top: 5px;
-}
+footer strong { color: var(--gold); font-size: 20px; }
+footer p { font-size: 14px; margin-top: 5px; }
 
 /* VERSION MOBILE */
 @media(max-width: 700px) {
@@ -282,6 +290,7 @@ footer p {
   <div class="nav-links" id="navLinks">
     <a href="#accueil">ACCUEIL</a>
     <a href="#actualites">ACTUALITÉS</a>
+    <a href="#plus-lus">LES PLUS LUS</a>
     <a href="#rubriques">RUBRIQUES</a>
     <a href="#apropos">À PROPOS</a>
     <a href="#contact">CONTACT</a>
@@ -312,6 +321,13 @@ footer p {
 
     <div class="grid" id="news">
       <div class="message">Chargement des actualités...</div>
+    </div>
+  </section>
+
+  <section id="plus-lus" style="margin-top:50px">
+    <h2 class="section-title">LES PLUS LUS</h2>
+    <div class="grid" id="mostRead">
+      <div class="message">Classement des articles en cours...</div>
     </div>
   </section>
 
@@ -444,6 +460,7 @@ navLinks.querySelectorAll("a").forEach(lien => {
 // CHARGEMENT DES ARTICLES
 const search = document.getElementById("search");
 const news = document.getElementById("news");
+const mostRead = document.getElementById("mostRead");
 
 // LECTURE DES VUES SANS INCRÉMENTER LE COMPTEUR
 async function chargerVuesCarte(cleArticle, element) {
@@ -477,20 +494,29 @@ async function chargerVuesCarte(cleArticle, element) {
     element.textContent =
       "👁 " + nombre + (nombre > 1 ? " vues" : " vue");
 
+    return nombre;
+
   } catch (erreur) {
     element.textContent = "👁 Vues indisponibles";
     console.error("Erreur lecture des vues :", erreur);
+    return 0;
   }
 }
 
-function afficherArticles(articles) {
+// AFFICHAGE DES ARTICLES
+async function afficherArticles(articles) {
   news.innerHTML = "";
+  mostRead.innerHTML = "";
 
   if (!Array.isArray(articles) || articles.length === 0) {
     news.innerHTML =
       '<div class="message">Aucun article publié pour le moment.</div>';
+    mostRead.innerHTML =
+      '<div class="message">Aucun article disponible.</div>';
     return;
   }
+
+  const classements = [];
 
   articles.forEach(article => {
     const card = document.createElement("article");
@@ -547,7 +573,7 @@ function afficherArticles(articles) {
     const identifiant =
       String(article.id || article.slug || article.title || "");
 
-    // AFFICHAGE DU COMPTEUR SUR LA CARTE
+    // COMPTEUR DE VUES SUR LA CARTE
     const vues = document.createElement("p");
     vues.className = "card-views";
     vues.textContent = "👁 Vues : chargement...";
@@ -562,13 +588,65 @@ function afficherArticles(articles) {
     card.appendChild(content);
     news.appendChild(card);
 
-    // Lecture du total de vues depuis Supabase
-    chargerVuesCarte(identifiant, vues);
+    // RÉCUPÉRATION DES VUES POUR LE CLASSEMENT
+    classements.push(
+      chargerVuesCarte(identifiant, vues).then(nombre => ({
+        article,
+        nombre
+      }))
+    );
   });
+
+  // CLASSEMENT AUTOMATIQUE DES 5 ARTICLES LES PLUS LUS
+  const resultats = await Promise.all(classements);
+
+  resultats.sort((a, b) => b.nombre - a.nombre);
+
+  const meilleurs = resultats.slice(0, 5);
+
+  if (meilleurs.length === 0) {
+    mostRead.innerHTML =
+      '<div class="message">Aucun article disponible.</div>';
+  } else {
+    meilleurs.forEach((item, index) => {
+      const bloc = document.createElement("article");
+      bloc.className = "rank-item";
+
+      const numero = document.createElement("div");
+      numero.className = "rank-number";
+      numero.textContent = "TOP " + (index + 1);
+
+      const titre = document.createElement("h3");
+      titre.textContent =
+        item.article.title || "Sans titre";
+
+      const vues = document.createElement("p");
+      vues.className = "rank-views";
+      vues.textContent =
+        "👁 " + item.nombre +
+        (item.nombre > 1 ? " vues" : " vue");
+
+      const lien = document.createElement("a");
+      const identifiant = String(
+        item.article.id ||
+        item.article.slug ||
+        item.article.title ||
+        ""
+      );
+
+      lien.href = "article.html?id=" +
+        encodeURIComponent(identifiant);
+      lien.textContent = "Lire l'article →";
+
+      bloc.append(numero, titre, vues, lien);
+      mostRead.appendChild(bloc);
+    });
+  }
 
   filtrerArticles();
 }
 
+// RECHERCHE DES ARTICLES
 function filtrerArticles() {
   const recherche = search.value.toLowerCase().trim();
 
@@ -580,6 +658,7 @@ function filtrerArticles() {
   });
 }
 
+// CHARGEMENT DU FICHIER JSON
 async function chargerArticles() {
   try {
     const response = await fetch("articles.json");
@@ -590,7 +669,7 @@ async function chargerArticles() {
 
     const articles = await response.json();
 
-    afficherArticles(
+    await afficherArticles(
       Array.isArray(articles) ? articles : []
     );
 
@@ -598,6 +677,8 @@ async function chargerArticles() {
     console.error(error);
     news.innerHTML =
       '<div class="message">Impossible de charger les actualités.</div>';
+    mostRead.innerHTML =
+      '<div class="message">Impossible de charger le classement.</div>';
   }
 }
 
@@ -606,4 +687,5 @@ chargerArticles();
 </script>
 
 </body>
-</html>
+  </html>
+  
