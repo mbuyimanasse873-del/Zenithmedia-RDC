@@ -13,7 +13,6 @@
   --blue: #071a33;
   --gold: #d6ad55;
   --black: #080b10;
-  --white: #fff;
   --light: #f4f5f7;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,7 +50,7 @@ nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 20px;
 }
 .nav-links a {
   color: white;
@@ -96,7 +95,7 @@ nav {
   border-radius: 4px;
 }
 
-/* ACTUALITÉS */
+/* CONTENU */
 .container {
   max-width: 1150px;
   margin: 40px auto;
@@ -186,19 +185,7 @@ nav {
   grid-column: 1 / -1;
 }
 
-/* AUTRES RUBRIQUES */
-.info {
-  background: white;
-  padding: 25px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 12px #0000000c;
-}
-.info h3 { color: var(--blue); margin-bottom: 8px; }
-.info a { color: #9b741f; text-decoration: none; }
-.info p { margin-bottom: 7px; }
-
-/* CLASSEMENT */
+/* LES PLUS LUS */
 .rank-item {
   background: white;
   border-left: 4px solid var(--gold);
@@ -228,6 +215,18 @@ nav {
   font-weight: bold;
   text-decoration: none;
 }
+
+/* AUTRES RUBRIQUES */
+.info {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+.info h3 { color: var(--blue); margin-bottom: 8px; }
+.info a { color: #9b741f; text-decoration: none; }
+.info p { margin-bottom: 7px; }
 
 /* PIED DE PAGE */
 footer {
@@ -289,8 +288,9 @@ footer p { font-size: 14px; margin-top: 5px; }
 
   <div class="nav-links" id="navLinks">
     <a href="#accueil">ACCUEIL</a>
-    <a href="#actualites">ACTUALITÉS</a>
+    <a href="#actualites">À LA UNE</a>
     <a href="#plus-lus">LES PLUS LUS</a>
+    <a href="#dernieres-actualites">DERNIÈRES ACTUALITÉS</a>
     <a href="#rubriques">RUBRIQUES</a>
     <a href="#apropos">À PROPOS</a>
     <a href="#contact">CONTACT</a>
@@ -309,6 +309,7 @@ footer p { font-size: 14px; margin-top: 5px; }
 
 <main class="container">
 
+  <!-- À LA UNE -->
   <section id="actualites">
     <h2 class="section-title">À LA UNE</h2>
 
@@ -324,6 +325,7 @@ footer p { font-size: 14px; margin-top: 5px; }
     </div>
   </section>
 
+  <!-- LES PLUS LUS -->
   <section id="plus-lus" style="margin-top:50px">
     <h2 class="section-title">LES PLUS LUS</h2>
     <div class="grid" id="mostRead">
@@ -331,6 +333,15 @@ footer p { font-size: 14px; margin-top: 5px; }
     </div>
   </section>
 
+  <!-- DERNIÈRES ACTUALITÉS -->
+  <section id="dernieres-actualites" style="margin-top:50px">
+    <h2 class="section-title">DERNIÈRES ACTUALITÉS</h2>
+    <div class="grid" id="latestNews">
+      <div class="message">Chargement des dernières actualités...</div>
+    </div>
+  </section>
+
+  <!-- COUVERTURE -->
   <section id="rubriques" style="margin-top:50px">
     <h2 class="section-title">NOTRE COUVERTURE</h2>
 
@@ -371,6 +382,7 @@ footer p { font-size: 14px; margin-top: 5px; }
     </div>
   </section>
 
+  <!-- À PROPOS -->
   <section id="apropos" style="margin-top:45px">
     <h2 class="section-title">À PROPOS DE ZENITH MÉDIA</h2>
     <div class="info">
@@ -387,6 +399,7 @@ footer p { font-size: 14px; margin-top: 5px; }
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section id="contact" style="margin-top:45px">
     <h2 class="section-title">CONTACT ET RÉSEAUX SOCIAUX</h2>
     <div class="info">
@@ -457,10 +470,34 @@ navLinks.querySelectorAll("a").forEach(lien => {
   });
 });
 
-// CHARGEMENT DES ARTICLES
+// ÉLÉMENTS DE LA PAGE
 const search = document.getElementById("search");
 const news = document.getElementById("news");
 const mostRead = document.getElementById("mostRead");
+const latestNews = document.getElementById("latestNews");
+
+// IDENTIFIANT COMMUN AVEC LA PAGE ARTICLE
+function obtenirIdentifiant(article) {
+  return String(
+    article.id || article.slug || article.title || ""
+  ).trim();
+}
+
+// LIEN VERS L'ARTICLE
+function creerLienArticle(article) {
+  const lien = document.createElement("a");
+  lien.className = "read";
+  lien.href = "article.html?id=" +
+    encodeURIComponent(obtenirIdentifiant(article));
+  lien.textContent = "Lire l'article →";
+  return lien;
+}
+
+// DATE DE PUBLICATION
+function dateArticle(article) {
+  const date = new Date(article.date || "");
+  return Number.isNaN(date.getTime()) ? 0 : date.getTime();
+}
 
 // LECTURE DES VUES SANS INCRÉMENTER LE COMPTEUR
 async function chargerVuesCarte(cleArticle, element) {
@@ -503,7 +540,85 @@ async function chargerVuesCarte(cleArticle, element) {
   }
 }
 
-// AFFICHAGE DES ARTICLES
+// AFFICHER LES DERNIÈRES ACTUALITÉS
+function afficherDernieresActualites(articles) {
+  latestNews.innerHTML = "";
+
+  const recents = [...articles]
+    .sort((a, b) => dateArticle(b) - dateArticle(a))
+    .slice(0, 5);
+
+  if (recents.length === 0) {
+    latestNews.innerHTML =
+      '<div class="message">Aucune actualité disponible.</div>';
+    return;
+  }
+
+  recents.forEach(article => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    if (article.cover) {
+      const image = document.createElement("img");
+      image.className = "card-top";
+      image.alt = article.title || "Photo de l'article";
+
+      const chemin = String(article.cover).trim();
+
+      image.src = /^https?:\/\//i.test(chemin)
+        ? chemin
+        : new URL(
+            chemin.replace(/^\/+/, ""),
+            document.baseURI
+          ).href;
+
+      image.onerror = function() {
+        const placeholder = document.createElement("div");
+        placeholder.className = "image-placeholder";
+        placeholder.textContent = "ZENITH MÉDIA";
+        image.replaceWith(placeholder);
+      };
+
+      card.appendChild(image);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "image-placeholder";
+      placeholder.textContent = "ZENITH MÉDIA";
+      card.appendChild(placeholder);
+    }
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const category = document.createElement("div");
+    category.className = "tag";
+    category.textContent = article.category || "Actualité";
+
+    const title = document.createElement("h3");
+    title.textContent = article.title || "Sans titre";
+
+    const date = document.createElement("p");
+    date.textContent =
+      (article.date || "Date non précisée") +
+      " | " + (article.author || "La rédaction");
+
+    const resume = document.createElement("p");
+    resume.textContent = article.body || "";
+
+    content.append(
+      category,
+      title,
+      date,
+      resume,
+      creerLienArticle(article)
+    );
+
+    card.appendChild(content);
+    latestNews.appendChild(card);
+  });
+}
+
+// AFFICHER LES ARTICLES ET LE CLASSEMENT
 async function afficherArticles(articles) {
   news.innerHTML = "";
   mostRead.innerHTML = "";
@@ -513,9 +628,12 @@ async function afficherArticles(articles) {
       '<div class="message">Aucun article publié pour le moment.</div>';
     mostRead.innerHTML =
       '<div class="message">Aucun article disponible.</div>';
+    latestNews.innerHTML =
+      '<div class="message">Aucune actualité disponible.</div>';
     return;
   }
 
+  // AFFICHAGE DE LA UNE
   const classements = [];
 
   articles.forEach(article => {
@@ -569,26 +687,25 @@ async function afficherArticles(articles) {
     const body = document.createElement("p");
     body.textContent = article.body || "";
 
-    // IDENTIFIANT COMMUN AVEC LA PAGE DE L'ARTICLE
-    const identifiant =
-      String(article.id || article.slug || article.title || "");
+    const identifiant = obtenirIdentifiant(article);
 
-    // COMPTEUR DE VUES SUR LA CARTE
     const vues = document.createElement("p");
     vues.className = "card-views";
     vues.textContent = "👁 Vues : chargement...";
 
-    const link = document.createElement("a");
-    link.className = "read";
-    link.href = "article.html?id=" +
-      encodeURIComponent(identifiant);
-    link.textContent = "Lire l'article →";
+    content.append(
+      category,
+      title,
+      date,
+      body,
+      vues,
+      creerLienArticle(article)
+    );
 
-    content.append(category, title, date, body, vues, link);
     card.appendChild(content);
     news.appendChild(card);
 
-    // RÉCUPÉRATION DES VUES POUR LE CLASSEMENT
+    // LECTURE DU COMPTEUR POUR LE CLASSEMENT
     classements.push(
       chargerVuesCarte(identifiant, vues).then(nombre => ({
         article,
@@ -597,7 +714,7 @@ async function afficherArticles(articles) {
     );
   });
 
-  // CLASSEMENT AUTOMATIQUE DES 5 ARTICLES LES PLUS LUS
+  // CLASSEMENT DES 5 ARTICLES LES PLUS LUS
   const resultats = await Promise.all(classements);
 
   resultats.sort((a, b) => b.nombre - a.nombre);
@@ -626,27 +743,25 @@ async function afficherArticles(articles) {
         "👁 " + item.nombre +
         (item.nombre > 1 ? " vues" : " vue");
 
-      const lien = document.createElement("a");
-      const identifiant = String(
-        item.article.id ||
-        item.article.slug ||
-        item.article.title ||
-        ""
+      bloc.append(
+        numero,
+        titre,
+        vues,
+        creerLienArticle(item.article)
       );
 
-      lien.href = "article.html?id=" +
-        encodeURIComponent(identifiant);
-      lien.textContent = "Lire l'article →";
-
-      bloc.append(numero, titre, vues, lien);
       mostRead.appendChild(bloc);
     });
   }
 
+  // AFFICHAGE DES 5 ARTICLES LES PLUS RÉCENTS
+  afficherDernieresActualites(articles);
+
+  // APPLIQUER LA RECHERCHE
   filtrerArticles();
 }
 
-// RECHERCHE DES ARTICLES
+// RECHERCHE DANS À LA UNE
 function filtrerArticles() {
   const recherche = search.value.toLowerCase().trim();
 
@@ -675,10 +790,15 @@ async function chargerArticles() {
 
   } catch (error) {
     console.error(error);
+
     news.innerHTML =
       '<div class="message">Impossible de charger les actualités.</div>';
+
     mostRead.innerHTML =
       '<div class="message">Impossible de charger le classement.</div>';
+
+    latestNews.innerHTML =
+      '<div class="message">Impossible de charger les dernières actualités.</div>';
   }
 }
 
@@ -687,5 +807,4 @@ chargerArticles();
 </script>
 
 </body>
-  </html>
-  
+</html>
