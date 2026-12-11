@@ -90,7 +90,9 @@ zone.append(categorie,titre,meta);
 if(article.cover){
 const img=document.createElement("img");
 img.className="cover";
-img.src=article.cover;
+img.src=article.cover.startsWith("/")
+? "/Zenithmedia-RDC"+article.cover
+: article.cover;
 img.alt="Photo de l'article";
 zone.appendChild(img);
 }
