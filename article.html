@@ -4,51 +4,323 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lisez les actualités de ZENITH MÉDIA.">
+<meta name="theme-color" content="#071a33">
+
 <title>Article | ZENITH MÉDIA</title>
+
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222;line-height:1.7}
-header{background:#071a33;color:white;padding:22px 6%;border-bottom:4px solid #d6ad55}
-header h1{margin:0;font-size:27px}
-header span{color:#d6ad55}
-header p{margin:3px 0;font-size:13px}
-main{max-width:850px;margin:35px auto;padding:0 18px}
-.article{background:white;padding:25px;border-radius:8px;box-shadow:0 3px 12px #0001}
-.category{color:#a77d27;font-weight:bold;font-size:13px}
-h2{color:#071a33;font-size:30px;line-height:1.3}
-.meta{color:#777;font-size:13px;border-bottom:1px solid #eee;padding-bottom:15px}
-.photo{background:#071a33;color:#d6ad55;text-align:center;padding:65px 10px;margin:20px 0;font-weight:bold}
-.content{font-size:17px}
-.back{display:inline-block;margin-top:25px;color:#9b741f;font-weight:bold;text-decoration:none}
-footer{background:#080b10;color:white;text-align:center;padding:25px;margin-top:40px}
-footer span{color:#d6ad55}
+:root {
+  --blue: #071a33;
+  --gold: #d6ad55;
+  --black: #080b10;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f5f7;
+  color: #172033;
+  line-height: 1.7;
+}
+
+header {
+  background: var(--blue);
+  color: white;
+  padding: 20px 5%;
+  border-bottom: 4px solid var(--gold);
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.slogan {
+  font-size: 13px;
+  color: #ddd;
+}
+
+nav {
+  background: var(--black);
+  padding: 14px 5%;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.container {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.back {
+  display: inline-block;
+  color: #9b741f;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.article {
+  background: white;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px #00000012;
+}
+
+.cover {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  display: block;
+  background: var(--blue);
+}
+
+.placeholder {
+  height: 260px;
+  background: linear-gradient(135deg, #071a33, #263c5b);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.content {
+  padding: 30px;
+}
+
+.category {
+  color: #9b741f;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: var(--blue);
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.3;
+  margin: 12px 0;
+}
+
+.meta {
+  color: #777;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.body {
+  font-size: 17px;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 50px;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+@media(max-width: 600px) {
+  .content {
+    padding: 20px;
+  }
+
+  .body {
+    font-size: 16px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>ZENITH <span>MÉDIA</span></h1>
-<p>L'information en toute crédibilité</p>
+  <div class="brand">ZENITH <span>MÉDIA</span></div>
+  <div class="slogan">L'information en toute crédibilité</div>
 </header>
 
-<main>
-<article class="article">
-<div class="category">ACTUALITÉ</div>
-<h2>Bienvenue dans l'espace de lecture de ZENITH MÉDIA</h2>
-<div class="meta">Par La rédaction de ZENITH MÉDIA | Publication : 10 décembre 2026</div>
-<div class="photo">PHOTO DE L'ARTICLE</div>
-<div class="content">
-<p>Bienvenue dans l'espace de lecture de ZENITH MÉDIA, votre média en ligne au service de la population.</p>
-<p>Retrouvez ici nos articles, reportages, enquêtes et analyses sur l'actualité de la République démocratique du Congo, de l'Afrique et du monde.</p>
-<p>Notre engagement est de vous proposer une information crédible, responsable et accessible à tous.</p>
-<p><strong>ZENITH MÉDIA : informer, éduquer et servir.</strong></p>
-</div>
-<a class="back" href="index.html">← Retour à l'accueil</a>
-</article>
+<nav>
+  <a href="index.html">← Retour à l'accueil</a>
+</nav>
+
+<main class="container">
+
+  <a class="back" href="index.html">
+    ← Toutes les actualités
+  </a>
+
+  <div id="article">
+    <div class="message">Chargement de l'article...</div>
+  </div>
+
 </main>
 
 <footer>
-<strong>ZENITH <span>MÉDIA</span></strong>
-<p>L'information en toute crédibilité</p>
-<p>© 2026 ZENITH MÉDIA</p>
+  <strong>ZENITH MÉDIA</strong>
+  <p>L'information en toute crédibilité</p>
+  <p>© 2026 ZENITH MÉDIA — Tous droits réservés.</p>
 </footer>
+
+<script>
+const zone = document.getElementById("article");
+
+function afficherArticle(article) {
+
+  zone.innerHTML = "";
+
+  const card = document.createElement("article");
+  card.className = "article";
+
+  if (article.cover) {
+
+    const image = document.createElement("img");
+    image.className = "cover";
+    image.alt = article.title || "Photo de l'article";
+
+    const chemin = String(article.cover).trim();
+
+    if (/^https?:\/\//i.test(chemin)) {
+      image.src = chemin;
+    } else {
+      image.src = new URL(
+        chemin.replace(/^\/+/, ""),
+        document.baseURI
+      ).href;
+    }
+
+    image.onerror = function() {
+      const placeholder = document.createElement("div");
+      placeholder.className = "placeholder";
+      placeholder.textContent = "ZENITH MÉDIA";
+      image.replaceWith(placeholder);
+    };
+
+    card.appendChild(image);
+
+  } else {
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "placeholder";
+    placeholder.textContent = "ZENITH MÉDIA";
+    card.appendChild(placeholder);
+
+  }
+
+  const content = document.createElement("div");
+  content.className = "content";
+
+  const category = document.createElement("div");
+  category.className = "category";
+  category.textContent = article.category || "Actualité";
+
+  const title = document.createElement("h1");
+  title.textContent = article.title || "Sans titre";
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent =
+    (article.date || "") + " | " +
+    (article.author || "La rédaction de ZENITH MÉDIA");
+
+  const body = document.createElement("div");
+  body.className = "body";
+  body.textContent = article.body || "Aucun contenu disponible.";
+
+  content.append(category, title, meta, body);
+  card.appendChild(content);
+  zone.appendChild(card);
+}
+
+async function chargerArticle() {
+
+  try {
+
+    const response = await fetch("articles.json");
+
+    if (!response.ok) {
+      throw new Error("Fichier articles.json introuvable.");
+    }
+
+    const articles = await response.json();
+
+    if (!Array.isArray(articles) || articles.length === 0) {
+      throw new Error("Aucun article disponible.");
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const identifiant = params.get("id");
+
+    let article = articles[0];
+
+    if (identifiant) {
+
+      article = articles.find(item =>
+        String(item.id || item.slug || item.title || "") === identifiant
+      );
+
+    }
+
+    if (!article) {
+      zone.innerHTML =
+        '<div class="message">Article introuvable. <a href="index.html">Retour à l’accueil</a></div>';
+      return;
+    }
+
+    afficherArticle(article);
+
+    document.title =
+      (article.title || "Article") + " | ZENITH MÉDIA";
+
+  } catch (error) {
+
+    console.error(error);
+
+    zone.innerHTML =
+      '<div class="message">Impossible de charger cet article. Veuillez réessayer plus tard.</div>';
+
+  }
+}
+
+chargerArticle();
+</script>
+
 </body>
 </html>
