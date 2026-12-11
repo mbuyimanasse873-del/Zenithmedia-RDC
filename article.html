@@ -4,213 +4,450 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Article | ZENITH MÉDIA</title>
 <meta name="description" content="Lisez les actualités de ZENITH MÉDIA.">
+<meta name="theme-color" content="#07152d">
+<title>Article | ZENITH MÉDIA</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#20242b;line-height:1.7}
-header{background:#07152d;color:white;padding:22px 6%;border-bottom:4px solid #c9a23f}
-header h1{margin:0;color:#e0bd61}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f5f7;
+  color:#20242b;
+  line-height:1.7;
+}
+
+header{
+  background:#07152d;
+  color:white;
+  padding:22px 6%;
+  border-bottom:4px solid #c9a23f;
+}
+
+header h1{
+  margin:0;
+  color:#e0bd61;
+  font-size:27px;
+}
+
 header p{margin:3px 0 0}
-main{max-width:900px;margin:35px auto;padding:0 18px}
-article{background:white;padding:30px;border-radius:10px;box-shadow:0 3px 15px #00000010}
-.category{color:#a77d19;font-weight:bold;text-transform:uppercase}
-h2{font-size:30px;line-height:1.3;color:#07152d}
-.meta{color:#777;font-size:14px}
-.cover{width:100%;max-height:450px;object-fit:cover;border-radius:8px;margin:20px 0}
-.content{white-space:pre-wrap}
-.views{margin:15px 0;color:#806018;font-weight:bold;overflow-wrap:anywhere}
-.share{margin-top:30px;padding-top:20px;border-top:1px solid #ddd}
-.share a{display:inline-block;margin:5px 5px 5px 0;padding:10px 15px;border-radius:5px;color:white;text-decoration:none;font-size:14px}
+
+main{
+  max-width:900px;
+  margin:35px auto;
+  padding:0 18px;
+}
+
+article{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 3px 15px #00000010;
+}
+
+.category{
+  color:#a77d19;
+  font-weight:bold;
+  text-transform:uppercase;
+  font-size:13px;
+}
+
+h2{
+  font-size:30px;
+  line-height:1.3;
+  color:#07152d;
+  margin:12px 0;
+}
+
+.meta{
+  color:#777;
+  font-size:14px;
+}
+
+.cover{
+  width:100%;
+  max-height:450px;
+  object-fit:cover;
+  border-radius:8px;
+  margin:20px 0;
+}
+
+.content{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin-top:20px;
+}
+
+.views{
+  margin:22px 0;
+  padding:12px;
+  background:#f8f4e9;
+  border-left:4px solid #c9a23f;
+  color:#806018;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.share{
+  margin-top:30px;
+  padding-top:20px;
+  border-top:1px solid #ddd;
+}
+
+.share strong{
+  display:block;
+  margin-bottom:12px;
+  color:#07152d;
+}
+
+.share a,
+.share button{
+  display:inline-block;
+  margin:5px 5px 5px 0;
+  padding:11px 16px;
+  border:0;
+  border-radius:5px;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
 .whatsapp{background:#168b49}
 .facebook{background:#1877f2}
 .twitter{background:#111}
-.back{display:inline-block;margin:25px 0;color:#9a741e;text-decoration:none;font-weight:bold}
-footer{text-align:center;background:#07152d;color:white;padding:22px;margin-top:35px}
-@media(max-width:600px){article{padding:20px}h2{font-size:24px}}
+.copy{background:#a77d19}
+
+.back{
+  display:inline-block;
+  margin:25px 0;
+  color:#9a741e;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+footer{
+  text-align:center;
+  background:#07152d;
+  color:white;
+  padding:22px;
+  margin-top:35px;
+}
+
+footer strong{color:#e0bd61}
+
+@media(max-width:600px){
+  article{padding:20px}
+  h2{font-size:24px}
+  .share a,.share button{padding:10px 12px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<h1>ZENITH MÉDIA</h1>
-<p>L'information en toute crédibilité</p>
+  <h1>ZENITH MÉDIA</h1>
+  <p>L'information en toute crédibilité</p>
 </header>
 
 <main>
-<article id="article">
-<p>Chargement de l'article...</p>
-</article>
-<a class="back" href="index.html">← Retour à l'accueil</a>
+  <article id="article">
+    <p>Chargement de l'article...</p>
+  </article>
+
+  <a class="back" href="index.html">← Retour à l'accueil</a>
 </main>
 
 <footer>
-ZENITH MÉDIA — Un média en ligne au service de la population.
+  <strong>ZENITH MÉDIA</strong><br>
+  Un média en ligne au service de la population.<br>
+  © <span id="year"></span> Tous droits réservés.
 </footer>
 
 <script>
-const SUPABASE_URL = "https://ykspmxpwwxgnpaovkmli.supabase.co";
-const SUPABASE_KEY = "sb_publishable_MbcqhIpAo2GJhxaUFKqNLQ_AnGhuXg9";
+"use strict";
 
-async function chargerArticle(){
+/* CONFIGURATION SUPABASE */
+const SUPABASE_URL =
+"https://ykspmxpwwxgnpaovkmli.supabase.co";
 
-const zone = document.getElementById("article");
+const SUPABASE_KEY =
+"sb_publishable_MbcqhIpAo2GJhxaUFKqNLQ_AnGhuXg9";
+
+/* ANNÉE AUTOMATIQUE */
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+/* IDENTIFIANT DE L'ARTICLE */
 const params = new URLSearchParams(window.location.search);
 const identifiant = params.get("id");
 
-try{
+/* ADRESSE DES IMAGES */
+function urlImage(chemin){
+  if(!chemin) return "";
 
-const reponse = await fetch("articles.json");
+  if(/^https?:\/\//i.test(chemin)){
+    return chemin;
+  }
 
-if(!reponse.ok){
-throw new Error("Chargement des articles impossible : HTTP " + reponse.status);
+  if(chemin.startsWith("/Zenithmedia-RDC/")){
+    return chemin;
+  }
+
+  if(chemin.startsWith("/")){
+    return "/Zenithmedia-RDC" + chemin;
+  }
+
+  return "/Zenithmedia-RDC/" + chemin.replace(/^\/+/,"");
 }
 
-const articles = await reponse.json();
+/* AFFICHAGE D'UN ARTICLE */
+async function chargerArticle(){
 
-const article = articles.find(a =>
-String(a.id || a.slug || a.title) === identifiant
-) || articles[0];
+  const zone = document.getElementById("article");
 
-if(!article){
-zone.textContent = "Aucun article disponible.";
-return;
-}
+  try{
 
-document.title = article.title + " | ZENITH MÉDIA";
+    const reponse = await fetch(
+      "articles.json?v=" + Date.now(),
+      {cache:"no-store"}
+    );
 
-const categorie = document.createElement("p");
-categorie.className = "category";
-categorie.textContent = article.category || "Actualités";
+    if(!reponse.ok){
+      throw new Error("Chargement impossible : HTTP " + reponse.status);
+    }
 
-const titre = document.createElement("h2");
-titre.textContent = article.title || "Sans titre";
+    const articles = await reponse.json();
 
-const meta = document.createElement("p");
-meta.className = "meta";
-meta.textContent = (article.date || "") + " | Par " + (article.author || "La rédaction");
+    if(!Array.isArray(articles) || articles.length === 0){
+      throw new Error("Aucun article disponible.");
+    }
 
-zone.innerHTML = "";
-zone.append(categorie, titre, meta);
+    let article;
 
-if(article.cover){
+    if(identifiant){
+      article = articles.find(a =>
+        String(a.id || a.slug || a.title) === identifiant
+      );
+    }else{
+      article = articles[0];
+    }
 
-const img = document.createElement("img");
-img.className = "cover";
-img.alt = "Photo de l'article";
+    if(!article){
+      zone.textContent = "Cet article est introuvable.";
+      return;
+    }
 
-img.src = article.cover.startsWith("/")
-? "/Zenithmedia-RDC" + article.cover
-: article.cover;
+    const titreArticle = article.title || "Article ZENITH MÉDIA";
+    const cleArticle = String(
+      article.id || article.slug || article.title
+    );
 
-zone.appendChild(img);
-}
+    document.title = titreArticle + " | ZENITH MÉDIA";
 
-const contenu = document.createElement("div");
-contenu.className = "content";
-contenu.textContent = article.body || "";
-zone.appendChild(contenu);
+    /* MÉTADONNÉES DE PARTAGE */
+    const description = String(article.body || "")
+      .replace(/\s+/g," ")
+      .substring(0,160);
 
-// Compteur de vues partagé
-const compteur = document.createElement("p");
-compteur.className = "views";
-compteur.textContent = "👁 Vues : chargement...";
-zone.appendChild(compteur);
+    document.querySelector('meta[name="description"]')
+      .setAttribute("content",description);
 
-const cleArticle = String(article.id || article.slug || article.title);
+    /* CATÉGORIE */
+    const categorie = document.createElement("p");
+    categorie.className = "category";
+    categorie.textContent = article.category || "Actualités";
 
-try{
+    /* TITRE */
+    const titre = document.createElement("h2");
+    titre.textContent = titreArticle;
 
-const resultat = await fetch(
-SUPABASE_URL + "/rest/v1/rpc/increment_article_view",
-{
-method:"POST",
-headers:{
-"apikey":SUPABASE_KEY,
-"Content-Type":"application/json",
-"Accept":"application/json"
-},
-body:JSON.stringify({
-p_article_key:cleArticle
-})
-}
-);
+    /* DATE ET AUTEUR */
+    const meta = document.createElement("p");
+    meta.className = "meta";
 
-if(!resultat.ok){
+    let date = "Date non précisée";
 
-const details = await resultat.text();
+    if(article.date){
+      const d = new Date(article.date + "T00:00:00");
 
-throw new Error(
-"HTTP " + resultat.status + " : " + details
-);
+      if(!Number.isNaN(d.getTime())){
+        date = d.toLocaleDateString("fr-FR",{
+          day:"numeric",
+          month:"long",
+          year:"numeric"
+        });
+      }
+    }
 
-}
+    meta.textContent =
+      date + " | Par " + (article.author || "La rédaction");
 
-const vues = await resultat.json();
+    zone.innerHTML = "";
+    zone.append(categorie,titre,meta);
 
-compteur.textContent = "👁 " + vues + " vues";
+    /* PHOTO */
+    if(article.cover){
 
-}catch(erreur){
+      const img = document.createElement("img");
+      img.className = "cover";
+      img.alt = "Photo de l'article : " + titreArticle;
+      img.loading = "lazy";
+      img.src = urlImage(article.cover);
 
-compteur.textContent = "👁 Erreur du compteur : " + erreur.message;
+      img.onerror = function(){
+        this.style.display = "none";
+      };
 
-console.error("Erreur Supabase :", erreur);
-}
+      zone.appendChild(img);
+    }
 
-// Boutons de partage
-const partage = document.createElement("div");
-partage.className = "share";
+    /* CONTENU */
+    const contenu = document.createElement("div");
+    contenu.className = "content";
+    contenu.textContent = article.body || "";
+    zone.appendChild(contenu);
 
-const label = document.createElement("strong");
-label.textContent = "Partager cet article :";
-partage.appendChild(label);
+    /* COMPTEUR DE VUES */
+    const compteur = document.createElement("p");
+    compteur.className = "views";
+    compteur.textContent = "👁 Comptabilisation des vues...";
+    zone.appendChild(compteur);
 
-const url = window.location.href;
-const texte = article.title || "Article ZENITH MÉDIA";
+    try{
 
-function bouton(nom,classe,lien){
+      const resultat = await fetch(
+        SUPABASE_URL + "/rest/v1/rpc/increment_article_view",
+        {
+          method:"POST",
+          headers:{
+            "apikey":SUPABASE_KEY,
+            "Authorization":"Bearer " + SUPABASE_KEY,
+            "Content-Type":"application/json",
+            "Accept":"application/json"
+          },
+          body:JSON.stringify({
+            p_article_key:cleArticle
+          })
+        }
+      );
 
-const a = document.createElement("a");
-a.className = classe;
-a.textContent = nom;
-a.href = lien;
-a.target = "_blank";
-a.rel = "noopener noreferrer";
+      if(!resultat.ok){
+        const details = await resultat.text();
+        throw new Error("HTTP " + resultat.status + " : " + details);
+      }
 
-partage.appendChild(a);
-}
+      const vues = await resultat.json();
 
-bouton(
-"WhatsApp",
-"whatsapp",
-"https://wa.me/?text=" + encodeURIComponent(texte + " " + url)
-);
+      compteur.textContent =
+        "👁 " + Number(vues) +
+        (Number(vues) > 1 ? " vues" : " vue");
 
-bouton(
-"Facebook",
-"facebook",
-"https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url)
-);
+    }catch(erreur){
 
-bouton(
-"X",
-"twitter",
-"https://twitter.com/intent/tweet?text=" + encodeURIComponent(texte) + "&url=" + encodeURIComponent(url)
-);
+      compteur.textContent = "👁 Compteur momentanément indisponible.";
+      console.error("Erreur compteur :",erreur);
+    }
 
-zone.appendChild(partage);
+    /* PARTAGE */
+    const partage = document.createElement("div");
+    partage.className = "share";
 
-}catch(erreur){
+    const label = document.createElement("strong");
+    label.textContent = "Partager cet article :";
+    partage.appendChild(label);
 
-zone.textContent = "Impossible de charger cet article. Veuillez réessayer.";
-console.error(erreur);
+    const url = window.location.href;
+    const texte = titreArticle + " - ZENITH MÉDIA";
 
-}
+    function bouton(nom,classe,lien){
 
+      const a = document.createElement("a");
+      a.className = classe;
+      a.textContent = nom;
+      a.href = lien;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      partage.appendChild(a);
+    }
+
+    /* WHATSAPP */
+    bouton(
+      "WhatsApp",
+      "whatsapp",
+      "https://wa.me/?text=" +
+      encodeURIComponent(texte + " " + url)
+    );
+
+    /* FACEBOOK */
+    bouton(
+      "Facebook",
+      "facebook",
+      "https://www.facebook.com/sharer/sharer.php?u=" +
+      encodeURIComponent(url)
+    );
+
+    /* X */
+    bouton(
+      "Partager sur X",
+      "twitter",
+      "https://twitter.com/intent/tweet?text=" +
+      encodeURIComponent(texte) +
+      "&url=" + encodeURIComponent(url)
+    );
+
+    /* COPIER LE LIEN */
+    const copier = document.createElement("button");
+    copier.className = "copy";
+    copier.textContent = "Copier le lien";
+
+    copier.addEventListener("click",async()=>{
+
+      try{
+
+        await navigator.clipboard.writeText(url);
+        copier.textContent = "Lien copié !";
+
+      }catch(erreur){
+
+        const champ = document.createElement("textarea");
+        champ.value = url;
+        document.body.appendChild(champ);
+        champ.select();
+
+        const reussi = document.execCommand("copy");
+        champ.remove();
+
+        copier.textContent = reussi
+          ? "Lien copié !"
+          : "Copie impossible";
+      }
+
+      setTimeout(()=>{
+        copier.textContent = "Copier le lien";
+      },2500);
+
+    });
+
+    partage.appendChild(copier);
+    zone.appendChild(partage);
+
+  }catch(erreur){
+
+    zone.textContent =
+      "Impossible de charger cet article. Veuillez réessayer.";
+
+    console.error("Erreur article :",erreur);
+  }
 }
 
 chargerArticle();
 </script>
+
 </body>
 </html>
