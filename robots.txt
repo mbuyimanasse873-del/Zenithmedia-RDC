@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mbuyimanasse873-del.github.io/Zenithmedia-RDC/sitemap.xml
