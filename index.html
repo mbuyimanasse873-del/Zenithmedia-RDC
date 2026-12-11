@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="ZENITH MÉDIA, un média en ligne au service de la population. L'information en toute crédibilité.">
 <meta name="theme-color" content="#071a33">
-
 <title>ZENITH MÉDIA | L'information en toute crédibilité</title>
 
 <style>
@@ -17,48 +16,33 @@
   --white: #fff;
   --light: #f4f5f7;
 }
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 body {
   font-family: Arial, sans-serif;
   background: var(--light);
   color: #172033;
   line-height: 1.6;
 }
-
 header {
   background: var(--blue);
   color: white;
   padding: 20px 5%;
   border-bottom: 4px solid var(--gold);
 }
-
 .brand {
   font-size: 29px;
   font-weight: 900;
   letter-spacing: 2px;
 }
+.brand span { color: var(--gold); }
+.slogan { font-size: 13px; color: #ddd; }
 
-.brand span {
-  color: var(--gold);
-}
-
-.slogan {
-  font-size: 13px;
-  color: #ddd;
-}
-
-/* MENU DE NAVIGATION */
-
+/* MENU */
 nav {
   background: var(--black);
   padding: 13px 5%;
@@ -68,13 +52,11 @@ nav {
   position: relative;
   z-index: 10;
 }
-
 .nav-links {
   display: flex;
   align-items: center;
   gap: 25px;
 }
-
 .nav-links a {
   color: white;
   text-decoration: none;
@@ -82,11 +64,7 @@ nav {
   font-weight: bold;
   transition: color .2s;
 }
-
-.nav-links a:hover {
-  color: var(--gold);
-}
-
+.nav-links a:hover { color: var(--gold); }
 .menu-toggle {
   display: none;
   background: transparent;
@@ -98,28 +76,23 @@ nav {
   cursor: pointer;
 }
 
+/* ACCUEIL */
 .hero {
   background: linear-gradient(120deg, #071a33, #101722);
   color: white;
   padding: 70px 7%;
   text-align: center;
 }
-
 .hero h1 {
   font-size: clamp(28px, 5vw, 45px);
   margin-bottom: 15px;
 }
-
-.hero h1 span {
-  color: var(--gold);
-}
-
+.hero h1 span { color: var(--gold); }
 .hero p {
   max-width: 700px;
   margin: auto;
   color: #ddd;
 }
-
 .btn {
   display: inline-block;
   margin-top: 24px;
@@ -131,12 +104,12 @@ nav {
   border-radius: 4px;
 }
 
+/* ACTUALITÉS */
 .container {
   max-width: 1150px;
   margin: 40px auto;
   padding: 0 18px;
 }
-
 .section-title {
   font-size: 24px;
   color: var(--blue);
@@ -144,7 +117,6 @@ nav {
   padding-left: 12px;
   margin-bottom: 22px;
 }
-
 .search {
   width: 100%;
   padding: 14px;
@@ -153,13 +125,11 @@ nav {
   margin-bottom: 25px;
   font-size: 15px;
 }
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 22px;
 }
-
 .card {
   background: white;
   border-radius: 8px;
@@ -167,12 +137,10 @@ nav {
   box-shadow: 0 3px 12px #00000012;
   transition: transform .2s, box-shadow .2s;
 }
-
 .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 7px 20px #00000020;
 }
-
 .card-top {
   width: 100%;
   height: 210px;
@@ -180,7 +148,6 @@ nav {
   display: block;
   background: var(--blue);
 }
-
 .image-placeholder {
   height: 210px;
   background: linear-gradient(135deg, #071a33, #263c5b);
@@ -191,29 +158,28 @@ nav {
   font-size: 28px;
   font-weight: bold;
 }
-
-.card-content {
-  padding: 20px;
-}
-
+.card-content { padding: 20px; }
 .tag {
   color: #9b741f;
   font-size: 12px;
   font-weight: bold;
   text-transform: uppercase;
 }
-
 .card h3 {
   color: var(--blue);
   margin: 8px 0;
   font-size: 19px;
 }
-
 .card p {
   font-size: 14px;
   color: #555;
 }
-
+.card-views {
+  margin-top: 12px;
+  color: #806018 !important;
+  font-weight: bold;
+  font-size: 13px;
+}
 .read {
   display: inline-block;
   margin-top: 12px;
@@ -221,11 +187,7 @@ nav {
   font-weight: bold;
   text-decoration: none;
 }
-
-.read:hover {
-  text-decoration: underline;
-}
-
+.read:hover { text-decoration: underline; }
 .message {
   background: white;
   padding: 25px;
@@ -235,6 +197,7 @@ nav {
   grid-column: 1 / -1;
 }
 
+/* AUTRES RUBRIQUES */
 .info {
   background: white;
   padding: 25px;
@@ -242,21 +205,17 @@ nav {
   margin-bottom: 20px;
   box-shadow: 0 3px 12px #0000000c;
 }
-
 .info h3 {
   color: var(--blue);
   margin-bottom: 8px;
 }
-
 .info a {
   color: #9b741f;
   text-decoration: none;
 }
+.info p { margin-bottom: 7px; }
 
-.info p {
-  margin-bottom: 7px;
-}
-
+/* PIED DE PAGE */
 footer {
   background: var(--black);
   color: white;
@@ -264,29 +223,19 @@ footer {
   padding: 32px 15px;
   margin-top: 50px;
 }
-
 footer strong {
   color: var(--gold);
   font-size: 20px;
 }
-
 footer p {
   font-size: 14px;
   margin-top: 5px;
 }
 
 /* VERSION MOBILE */
-
 @media(max-width: 700px) {
-
-  nav {
-    padding: 12px 18px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
+  nav { padding: 12px 18px; }
+  .menu-toggle { display: block; }
   .nav-links {
     display: none;
     position: absolute;
@@ -300,28 +249,14 @@ footer p {
     padding: 8px 18px 15px;
     border-top: 2px solid var(--gold);
   }
-
-  .nav-links.open {
-    display: flex;
-  }
-
+  .nav-links.open { display: flex; }
   .nav-links a {
     padding: 13px 5px;
     border-bottom: 1px solid #ffffff18;
   }
-
-  .brand {
-    font-size: 24px;
-  }
-
-  .hero {
-    padding: 48px 18px;
-  }
-
-  .card-top,
-  .image-placeholder {
-    height: 190px;
-  }
+  .brand { font-size: 24px; }
+  .hero { padding: 48px 18px; }
+  .card-top, .image-placeholder { height: 190px; }
 }
 </style>
 </head>
@@ -334,15 +269,13 @@ footer p {
 </header>
 
 <nav aria-label="Navigation principale">
-
   <button
     class="menu-toggle"
     id="menuToggle"
     type="button"
     aria-label="Ouvrir le menu"
     aria-expanded="false"
-    aria-controls="navLinks"
-  >
+    aria-controls="navLinks">
     ☰
   </button>
 
@@ -353,29 +286,21 @@ footer p {
     <a href="#apropos">À PROPOS</a>
     <a href="#contact">CONTACT</a>
   </div>
-
 </nav>
 
 <section class="hero" id="accueil">
-
   <h1>Bienvenue sur <span>ZENITH MÉDIA</span></h1>
-
   <p>
     Votre média en ligne au service de la population.
     L'actualité de la RDC, de l'Afrique et du monde,
     avec sérieux et crédibilité.
   </p>
-
-  <a class="btn" href="#actualites">
-    Découvrir nos actualités
-  </a>
-
+  <a class="btn" href="#actualites">Découvrir nos actualités</a>
 </section>
 
 <main class="container">
 
   <section id="actualites">
-
     <h2 class="section-title">À LA UNE</h2>
 
     <input
@@ -383,22 +308,18 @@ footer p {
       type="search"
       id="search"
       placeholder="Rechercher une actualité..."
-      aria-label="Rechercher une actualité"
-    >
+      aria-label="Rechercher une actualité">
 
     <div class="grid" id="news">
       <div class="message">Chargement des actualités...</div>
     </div>
-
   </section>
 
   <section id="rubriques" style="margin-top:50px">
-
     <h2 class="section-title">NOTRE COUVERTURE</h2>
 
     <div class="info">
       <h3>La RDC, l'Afrique et le monde</h3>
-
       <p>
         ZENITH MÉDIA ambitionne de couvrir l'actualité
         dans les 26 provinces de la République démocratique
@@ -407,65 +328,51 @@ footer p {
     </div>
 
     <div class="grid">
-
       <article class="info">
         <h3>Politique</h3>
         <p>Les informations et les grands enjeux politiques.</p>
       </article>
-
       <article class="info">
         <h3>Société</h3>
         <p>Les faits de société et les initiatives citoyennes.</p>
       </article>
-
       <article class="info">
         <h3>Sports</h3>
         <p>Résultats, compétitions et analyses sportives.</p>
       </article>
-
       <article class="info">
         <h3>Économie</h3>
         <p>L'actualité économique et les initiatives locales.</p>
       </article>
-
       <article class="info">
         <h3>Afrique et monde</h3>
         <p>Les grands événements africains et internationaux.</p>
       </article>
-
       <article class="info">
         <h3>Culture</h3>
         <p>Les talents, les événements et le divertissement.</p>
       </article>
-
     </div>
   </section>
 
   <section id="apropos" style="margin-top:45px">
-
     <h2 class="section-title">À PROPOS DE ZENITH MÉDIA</h2>
-
     <div class="info">
       <h3>Informer. Éduquer. Servir.</h3>
-
       <p>
         ZENITH MÉDIA est un média en ligne au service
         de la population. Notre engagement est de valoriser
         une information crédible, responsable et accessible à tous.
       </p>
-
       <p style="margin-top:10px">
         <strong>Notre devise :</strong>
         L'information en toute crédibilité.
       </p>
     </div>
-
   </section>
 
   <section id="contact" style="margin-top:45px">
-
     <h2 class="section-title">CONTACT ET RÉSEAUX SOCIAUX</h2>
-
     <div class="info">
       <h3>Restons en contact</h3>
 
@@ -494,7 +401,6 @@ footer p {
       <p>TikTok : Manassé Mbuyi</p>
       <p>YouTube : Zénith Média</p>
     </div>
-
   </section>
 
 </main>
@@ -507,13 +413,15 @@ footer p {
 </footer>
 
 <script>
-/* MENU MOBILE */
+// CONFIGURATION SUPABASE
+const SUPABASE_URL = "https://ykspmxpwwxgnpaovkmli.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MbcqhIpAo2GJhxaUFKqNLQ_AnGhuXg9";
 
+// MENU MOBILE
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", function() {
-
   const ouvert = navLinks.classList.toggle("open");
 
   menuToggle.setAttribute("aria-expanded", ouvert);
@@ -521,29 +429,61 @@ menuToggle.addEventListener("click", function() {
     "aria-label",
     ouvert ? "Fermer le menu" : "Ouvrir le menu"
   );
-
   menuToggle.textContent = ouvert ? "✕" : "☰";
-
 });
 
 navLinks.querySelectorAll("a").forEach(lien => {
-
   lien.addEventListener("click", function() {
     navLinks.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Ouvrir le menu");
     menuToggle.textContent = "☰";
   });
-
 });
 
-/* CHARGEMENT DES ARTICLES */
-
+// CHARGEMENT DES ARTICLES
 const search = document.getElementById("search");
 const news = document.getElementById("news");
 
-function afficherArticles(articles) {
+// LECTURE DES VUES SANS INCRÉMENTER LE COMPTEUR
+async function chargerVuesCarte(cleArticle, element) {
+  try {
+    const resultat = await fetch(
+      SUPABASE_URL + "/rest/v1/rpc/get_article_views",
+      {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          p_article_key: cleArticle
+        })
+      }
+    );
 
+    if (!resultat.ok) {
+      throw new Error("HTTP " + resultat.status);
+    }
+
+    const vues = await resultat.json();
+    const nombre = Number(vues);
+
+    if (!Number.isFinite(nombre)) {
+      throw new Error("Réponse invalide");
+    }
+
+    element.textContent =
+      "👁 " + nombre + (nombre > 1 ? " vues" : " vue");
+
+  } catch (erreur) {
+    element.textContent = "👁 Vues indisponibles";
+    console.error("Erreur lecture des vues :", erreur);
+  }
+}
+
+function afficherArticles(articles) {
   news.innerHTML = "";
 
   if (!Array.isArray(articles) || articles.length === 0) {
@@ -553,12 +493,10 @@ function afficherArticles(articles) {
   }
 
   articles.forEach(article => {
-
     const card = document.createElement("article");
     card.className = "card";
 
     if (article.cover) {
-
       const image = document.createElement("img");
       image.className = "card-top";
       image.alt = article.title || "Photo de l'article";
@@ -580,14 +518,11 @@ function afficherArticles(articles) {
       };
 
       card.appendChild(image);
-
     } else {
-
       const placeholder = document.createElement("div");
       placeholder.className = "image-placeholder";
       placeholder.textContent = "ZENITH MÉDIA";
       card.appendChild(placeholder);
-
     }
 
     const content = document.createElement("div");
@@ -608,45 +543,45 @@ function afficherArticles(articles) {
     const body = document.createElement("p");
     body.textContent = article.body || "";
 
+    // IDENTIFIANT COMMUN AVEC LA PAGE DE L'ARTICLE
+    const identifiant =
+      String(article.id || article.slug || article.title || "");
+
+    // AFFICHAGE DU COMPTEUR SUR LA CARTE
+    const vues = document.createElement("p");
+    vues.className = "card-views";
+    vues.textContent = "👁 Vues : chargement...";
+
     const link = document.createElement("a");
     link.className = "read";
-
-    const identifiant =
-      article.id || article.slug || article.title || "";
-
     link.href = "article.html?id=" +
       encodeURIComponent(identifiant);
-
     link.textContent = "Lire l'article →";
 
-    content.append(category, title, date, body, link);
-
+    content.append(category, title, date, body, vues, link);
     card.appendChild(content);
     news.appendChild(card);
 
+    // Lecture du total de vues depuis Supabase
+    chargerVuesCarte(identifiant, vues);
   });
 
   filtrerArticles();
 }
 
 function filtrerArticles() {
-
   const recherche = search.value.toLowerCase().trim();
 
   document.querySelectorAll("#news .card").forEach(card => {
-
     card.style.display =
       card.innerText.toLowerCase().includes(recherche)
         ? ""
         : "none";
-
   });
 }
 
 async function chargerArticles() {
-
   try {
-
     const response = await fetch("articles.json");
 
     if (!response.ok) {
@@ -660,17 +595,13 @@ async function chargerArticles() {
     );
 
   } catch (error) {
-
     console.error(error);
-
     news.innerHTML =
       '<div class="message">Impossible de charger les actualités.</div>';
-
   }
 }
 
 search.addEventListener("input", filtrerArticles);
-
 chargerArticles();
 </script>
 
