@@ -288,9 +288,19 @@ function articleKey(article){
   return String(article.slug || article.id || article.title || "");
 }
 
+/* NOUVEAU : génération du nom de la page individuelle */
+function articleSlug(article){
+  return String(article.slug || article.title || "article")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/* NOUVEAU : lien vers la page automatique de partage */
 function articleLink(article){
-  const title = encodeURIComponent(article.title || "");
-  return BASE + "/article.html?title=" + title;
+  return BASE + "/partages/" + articleSlug(article) + ".html";
 }
 
 function excerpt(article){
