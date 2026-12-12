@@ -4,9 +4,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Lisez les actualités de ZENITH MÉDIA.">
-<meta name="theme-color" content="#07152d">
+
 <title>Article | ZENITH MÉDIA</title>
+<meta name="description" content="Lisez les actualités de ZENITH MÉDIA.">
+<meta name="author" content="ZENITH MÉDIA">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07152d">
+
+<link rel="canonical" href="https://mbuyimanasse873-del.github.io/Zenithmedia-RDC/article.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ZENITH MÉDIA">
+<meta property="og:title" content="Article | ZENITH MÉDIA">
+<meta property="og:description" content="L'information en toute crédibilité.">
+<meta property="og:url" content="https://mbuyimanasse873-del.github.io/Zenithmedia-RDC/article.html">
+<meta property="og:image" content="https://mbuyimanasse873-del.github.io/Zenithmedia-RDC/">
+<meta property="og:locale" content="fr_FR">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Article | ZENITH MÉDIA">
+<meta name="twitter:description" content="L'information en toute crédibilité.">
+<meta name="twitter:image" content="https://mbuyimanasse873-del.github.io/Zenithmedia-RDC/">
 
 <style>
 *{box-sizing:border-box}
@@ -102,8 +120,7 @@ h2{
   color:#07152d;
 }
 
-.share a,
-.share button{
+.share a,.share button{
   display:inline-block;
   margin:5px 5px 5px 0;
   padding:11px 16px;
@@ -171,41 +188,82 @@ footer strong{color:#e0bd61}
 <script>
 "use strict";
 
-/* CONFIGURATION SUPABASE */
-const SUPABASE_URL =
-"https://ykspmxpwwxgnpaovkmli.supabase.co";
+const BASE = "/Zenithmedia-RDC";
+const SITE = "https://mbuyimanasse873-del.github.io/Zenithmedia-RDC";
+const SUPABASE_URL = "https://ykspmxpwwxgnpaovkmli.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MbcqhIpAo2GJhxaUFKqNLQ_AnGhuXg9";
 
-const SUPABASE_KEY =
-"sb_publishable_MbcqhIpAo2GJhxaUFKqNLQ_AnGhuXg9";
+document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ANNÉE AUTOMATIQUE */
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
-/* IDENTIFIANT DE L'ARTICLE */
 const params = new URLSearchParams(window.location.search);
 const identifiant = params.get("id");
+const titreRecherche = params.get("title");
 
-/* ADRESSE DES IMAGES */
 function urlImage(chemin){
   if(!chemin) return "";
 
-  if(/^https?:\/\//i.test(chemin)){
-    return chemin;
-  }
+  chemin = String(chemin).trim();
 
-  if(chemin.startsWith("/Zenithmedia-RDC/")){
-    return chemin;
-  }
+  if(/^https?:\/\//i.test(chemin)) return chemin;
 
-  if(chemin.startsWith("/")){
-    return "/Zenithmedia-RDC" + chemin;
-  }
+  if(chemin.startsWith(BASE + "/")) return SITE + chemin.slice(BASE.length);
 
-  return "/Zenithmedia-RDC/" + chemin.replace(/^\/+/,"");
+  if(chemin.startsWith("/")) return SITE + chemin;
+
+  return SITE + "/" + chemin.replace(/^\/+/,"");
 }
 
-/* AFFICHAGE D'UN ARTICLE */
+function texteSimple(texte){
+  return String(texte || "")
+    .replace(/<[^>]*>/g," ")
+    .replace(/&nbsp;/g," ")
+    .replace(/&amp;/g,"&")
+    .replace(/&quot;/g,'"')
+    .replace(/&#039;/g,"'")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function modifierMeta(selecteur, valeur){
+  const element = document.querySelector(selecteur);
+  if(element) element.setAttribute("content",valeur);
+}
+
+function ajouterDonneesStructurees(article,url,image,description){
+  const donnees = {
+    "@context":"https://schema.org",
+    "@type":"NewsArticle",
+    "headline":article.title || "ZENITH MÉDIA",
+    "description":description,
+    "image":image ? [image] : undefined,
+    "datePublished":article.date || undefined,
+    "author":{
+      "@type":"Organization",
+      "name":article.author || "La rédaction de ZENITH MÉDIA"
+    },
+    "publisher":{
+      "@type":"Organization",
+      "name":"ZENITH MÉDIA"
+    },
+    "mainEntityOfPage":url
+  };
+
+  Object.keys(donnees).forEach(function(cle){
+    if(donnees[cle] === undefined) delete donnees[cle];
+  });
+
+  let script = document.getElementById("articleSchema");
+
+  if(!script){
+    script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "articleSchema";
+    document.head.appendChild(script);
+  }
+
+  script.textContent = JSON.stringify(donnees);
+}
+
 async function chargerArticle(){
 
   const zone = document.getElementById("article");
@@ -213,7 +271,7 @@ async function chargerArticle(){
   try{
 
     const reponse = await fetch(
-      "articles.json?v=" + Date.now(),
+      BASE + "/articles.json?v=" + Date.now(),
       {cache:"no-store"}
     );
 
@@ -230,10 +288,18 @@ async function chargerArticle(){
     let article;
 
     if(identifiant){
-      article = articles.find(a =>
-        String(a.id || a.slug || a.title) === identifiant
-      );
-    }else{
+      article = articles.find(function(a){
+        return String(a.id || a.slug || a.title) === identifiant;
+      });
+    }
+
+    if(!article && titreRecherche){
+      article = articles.find(function(a){
+        return String(a.title || "").trim() === titreRecherche.trim();
+      });
+    }
+
+    if(!article && !identifiant && !titreRecherche){
       article = articles[0];
     }
 
@@ -243,30 +309,32 @@ async function chargerArticle(){
     }
 
     const titreArticle = article.title || "Article ZENITH MÉDIA";
-    const cleArticle = String(
-      article.id || article.slug || article.title
-    );
+    const cleArticle = String(article.id || article.slug || article.title);
+
+    const description = texteSimple(article.body).substring(0,160)
+      || "Lisez cette actualité sur ZENITH MÉDIA.";
+
+    const image = urlImage(article.cover);
+    const url = window.location.href;
 
     document.title = titreArticle + " | ZENITH MÉDIA";
 
-    /* MÉTADONNÉES DE PARTAGE */
-    const description = String(article.body || "")
-      .replace(/\s+/g," ")
-      .substring(0,160);
+    modifierMeta('meta[name="description"]',description);
+    modifierMeta('meta[property="og:title"]',titreArticle);
+    modifierMeta('meta[property="og:description"]',description);
+    modifierMeta('meta[property="og:url"]',url);
+    modifierMeta('meta[property="og:image"]',image || SITE + "/");
+    modifierMeta('meta[name="twitter:title"]',titreArticle);
+    modifierMeta('meta[name="twitter:description"]',description);
+    modifierMeta('meta[name="twitter:image"]',image || SITE + "/");
 
-    document.querySelector('meta[name="description"]')
-      .setAttribute("content",description);
-
-    /* CATÉGORIE */
     const categorie = document.createElement("p");
     categorie.className = "category";
     categorie.textContent = article.category || "Actualités";
 
-    /* TITRE */
     const titre = document.createElement("h2");
     titre.textContent = titreArticle;
 
-    /* DATE ET AUTEUR */
     const meta = document.createElement("p");
     meta.className = "meta";
 
@@ -284,20 +352,18 @@ async function chargerArticle(){
       }
     }
 
-    meta.textContent =
-      date + " | Par " + (article.author || "La rédaction");
+    meta.textContent = date + " | Par " + (article.author || "La rédaction");
 
     zone.innerHTML = "";
     zone.append(categorie,titre,meta);
 
-    /* PHOTO */
-    if(article.cover){
+    if(image){
 
       const img = document.createElement("img");
       img.className = "cover";
       img.alt = "Photo de l'article : " + titreArticle;
-      img.loading = "lazy";
-      img.src = urlImage(article.cover);
+      img.loading = "eager";
+      img.src = image;
 
       img.onerror = function(){
         this.style.display = "none";
@@ -306,13 +372,13 @@ async function chargerArticle(){
       zone.appendChild(img);
     }
 
-    /* CONTENU */
     const contenu = document.createElement("div");
     contenu.className = "content";
     contenu.textContent = article.body || "";
     zone.appendChild(contenu);
 
-    /* COMPTEUR DE VUES */
+    ajouterDonneesStructurees(article,url,image,description);
+
     const compteur = document.createElement("p");
     compteur.className = "views";
     compteur.textContent = "👁 Comptabilisation des vues...";
@@ -337,8 +403,7 @@ async function chargerArticle(){
       );
 
       if(!resultat.ok){
-        const details = await resultat.text();
-        throw new Error("HTTP " + resultat.status + " : " + details);
+        throw new Error("HTTP " + resultat.status);
       }
 
       const vues = await resultat.json();
@@ -353,7 +418,6 @@ async function chargerArticle(){
       console.error("Erreur compteur :",erreur);
     }
 
-    /* PARTAGE */
     const partage = document.createElement("div");
     partage.className = "share";
 
@@ -361,77 +425,59 @@ async function chargerArticle(){
     label.textContent = "Partager cet article :";
     partage.appendChild(label);
 
-    const url = window.location.href;
     const texte = titreArticle + " - ZENITH MÉDIA";
 
     function bouton(nom,classe,lien){
-
       const a = document.createElement("a");
       a.className = classe;
       a.textContent = nom;
       a.href = lien;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
-
       partage.appendChild(a);
     }
 
-    /* WHATSAPP */
     bouton(
       "WhatsApp",
       "whatsapp",
-      "https://wa.me/?text=" +
-      encodeURIComponent(texte + " " + url)
+      "https://wa.me/?text=" + encodeURIComponent(texte + " " + url)
     );
 
-    /* FACEBOOK */
     bouton(
       "Facebook",
       "facebook",
-      "https://www.facebook.com/sharer/sharer.php?u=" +
-      encodeURIComponent(url)
+      "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url)
     );
 
-    /* X */
     bouton(
       "Partager sur X",
       "twitter",
       "https://twitter.com/intent/tweet?text=" +
-      encodeURIComponent(texte) +
-      "&url=" + encodeURIComponent(url)
+      encodeURIComponent(texte) + "&url=" + encodeURIComponent(url)
     );
 
-    /* COPIER LE LIEN */
     const copier = document.createElement("button");
     copier.className = "copy";
     copier.textContent = "Copier le lien";
 
-    copier.addEventListener("click",async()=>{
+    copier.addEventListener("click",async function(){
 
       try{
-
         await navigator.clipboard.writeText(url);
         copier.textContent = "Lien copié !";
-
       }catch(erreur){
-
         const champ = document.createElement("textarea");
         champ.value = url;
         document.body.appendChild(champ);
         champ.select();
-
         const reussi = document.execCommand("copy");
         champ.remove();
-
-        copier.textContent = reussi
-          ? "Lien copié !"
-          : "Copie impossible";
+        copier.textContent = reussi ? "Lien copié !" : "Copie impossible";
       }
 
-      setTimeout(()=>{
+      setTimeout(function(){
         copier.textContent = "Copier le lien";
       },2500);
-
     });
 
     partage.appendChild(copier);
@@ -439,9 +485,7 @@ async function chargerArticle(){
 
   }catch(erreur){
 
-    zone.textContent =
-      "Impossible de charger cet article. Veuillez réessayer.";
-
+    zone.textContent = "Impossible de charger cet article. Veuillez réessayer.";
     console.error("Erreur article :",erreur);
   }
 }
