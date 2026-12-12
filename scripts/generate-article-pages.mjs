@@ -32,26 +32,37 @@ function description(article) {
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return text.slice(0, 160) || "Découvrez cette actualité sur ZENITH MÉDIA.";
+  return text.slice(0, 160) ||
+    "Découvrez cette actualité sur ZENITH MÉDIA.";
 }
 
 fs.mkdirSync("partages", { recursive: true });
 
 const used = new Set();
+const articleURLs = [];
 
 articles.forEach((article, index) => {
-  let slug = slugify(article.slug || article.title || `article-${index + 1}`);
+  let slug = slugify(
+    article.slug || article.title || `article-${index + 1}`
+  );
+
   if (!slug) slug = `article-${index + 1}`;
 
   const baseSlug = slug;
   let suffix = 2;
-  while (used.has(slug)) slug = `${baseSlug}-${suffix++}`;
+
+  while (used.has(slug)) {
+    slug = `${baseSlug}-${suffix++}`;
+  }
+
   used.add(slug);
 
   const title = article.title || "Actualité";
   const desc = description(article);
   const image = imageURL(article.cover);
   const url = `${BASE}/partages/${slug}.html`;
+
+  articleURLs.push(url);
 
   const paragraphs = String(article.body || "")
     .split(/\n+/)
@@ -92,7 +103,10 @@ footer{text-align:center;padding:20px;background:#050b14;color:white}
 </style>
 </head>
 <body>
-<header><h1>ZENITH MÉDIA</h1><p>L'information en toute crédibilité</p></header>
+<header>
+<h1>ZENITH MÉDIA</h1>
+<p>L'information en toute crédibilité</p>
+</header>
 <main>
 <p><strong>${escapeHTML(article.category || "Actualités")} | ${escapeHTML(article.date || "")}</strong></p>
 <h2>${escapeHTML(title)}</h2>
@@ -105,8 +119,44 @@ ${paragraphs}
 </body>
 </html>`;
 
-  fs.writeFileSync(path.join("partages", `${slug}.html`), html);
+  fs.writeFileSync(
+    path.join("partages", `${slug}.html`),
+    html
+  );
 });
 
+// Génération automatique du sitemap
+const today = new Date().toISOString().slice(0, 10);
+
+const allURLs = [
+  {
+    loc: `${BASE}/`,
+    priority: "1.0",
+    changefreq: "daily"
+  },
+  {
+    loc: `${BASE}/article.html`,
+    priority: "0.8",
+    changefreq: "weekly"
+  },
+  ...articleURLs.map(url => ({
+    loc: url,
+    priority: "0.8",
+    changefreq: "weekly"
+  }))
+];
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allURLs.map(item => `  <url>
+    <loc>${escapeHTML(item.loc)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${item.changefreq}</changefreq>
+    <priority>${item.priority}</priority>
+  </url>`).join("\n")}
+</urlset>`;
+
+fs.writeFileSync("sitemap.xml", sitemap);
+
 console.log(`${articles.length} page(s) de partage générée(s).`);
-  
+console.log("Sitemap.xml mis à jour automatiquement.");
